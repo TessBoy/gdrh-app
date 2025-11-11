@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter poste - GRH{% endblock %}
+
+{% block content %}
+<h2><i class="fas fa-briefcase"></i> Créer un nouveau poste</h2>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="title"><i class="fas fa-heading"></i> Titre du poste *</label>
+        <input type="text" id="title" name="title" placeholder="ex: Développeur Python" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="description"><i class="fas fa-file-lines"></i> Description</label>
+        <textarea id="description" name="description" placeholder="Décrivez les responsabilités et compétences requises..."></textarea>
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-check"></i> Créer le poste
+        </button>
+        <a href="/positions" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+    </div>
+</form>
+{% endblock %}

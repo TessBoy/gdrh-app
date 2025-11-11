@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter départ - GRH{% endblock %}
+
+{% block content %}
+<h2><i class="fas fa-sign-out-alt"></i> Enregistrer un départ d'employé</h2>
+
+<form method="POST">
+    <div class="form-group">
+        <label for="employee_id"><i class="fas fa-user"></i> Employé *</label>
+        <select id="employee_id" name="employee_id" required>
+            <option value="">-- Sélectionner un employé --</option>
+            {% for emp in employees %}
+            <option value="{{ emp.id }}">{{ emp.first_name }} {{ emp.last_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="date"><i class="fas fa-calendar"></i> Date du départ *</label>
+        <input type="date" id="date" name="date" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="reason"><i class="fas fa-note-sticky"></i> Raison du départ</label>
+        <textarea id="reason" name="reason" placeholder="ex: Fin de contrat, démission, retraite..."></textarea>
+    </div>
+    
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-check"></i> Enregistrer le départ
+        </button>
+        <a href="/departures" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour
+        </a>
+    </div>
+</form>
+{% endblock %}

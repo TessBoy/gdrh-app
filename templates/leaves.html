@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Congés - GRH{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h2><i class="fas fa-calendar-days"></i> Gestion des congés</h2>
+    <a href="/leaves/add" class="btn btn-primary">
+        <i class="fas fa-calendar-plus"></i> Ajouter un congé
+    </a>
+</div>
+
+{% if leaves %}
+<div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);">
+    <table>
+        <thead>
+            <tr style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white;">
+                <th style="color: white;"><i class="fas fa-hashtag"></i> ID</th>
+                <th style="color: white;"><i class="fas fa-user"></i> Employé</th>
+                <th style="color: white;"><i class="fas fa-calendar-check"></i> Début</th>
+                <th style="color: white;"><i class="fas fa-calendar-check"></i> Fin</th>
+                <th style="color: white;"><i class="fas fa-note-sticky"></i> Raison</th>
+                    <th style="color: white;"><i class="fas fa-cogs"></i> Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for leave in leaves %}
+            <tr>
+                <td><span style="background: var(--light); padding: 4px 8px; border-radius: 4px;">{{ leave.id }}</span></td>
+                <td><strong>{{ leave.employee.first_name }} {{ leave.employee.last_name }}</strong></td>
+                <td>{{ leave.start_date }}</td>
+                <td>{{ leave.end_date }}</td>
+                <td>{{ leave.reason or '-' }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('delete_leave', leave_id=leave.id) }}" style="display: inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce congé ?');">
+                            <button type="submit" class="btn btn-sm" style="background: #ef4444; color: white; padding: 6px 12px; font-size: 12px;">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
+                        </form>
+                    </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="fas fa-inbox"></i>
+    <p>Aucun congé enregistré</p>
+    <a href="/leaves/add" class="btn btn-primary">
+        <i class="fas fa-calendar-plus"></i> Enregistrer un congé
+    </a>
+</div>
+{% endif %}
+{% endblock %}

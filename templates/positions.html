@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Postes - GRH{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h2><i class="fas fa-briefcase"></i> Gestion des postes</h2>
+    <a href="/positions/add" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Ajouter un poste
+    </a>
+</div>
+
+{% if positions %}
+<div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);">
+    <table>
+        <thead>
+            <tr style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white;">
+                <th style="color: white;"><i class="fas fa-hashtag"></i> ID</th>
+                <th style="color: white;"><i class="fas fa-heading"></i> Titre</th>
+                <th style="color: white;"><i class="fas fa-file-lines"></i> Description</th>
+                <th style="color: white;"><i class="fas fa-users-line"></i> Employés</th>
+                        <th style="color: white;"><i class="fas fa-cogs"></i> Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pos in positions %}
+            <tr>
+                <td><span style="background: var(--light); padding: 4px 8px; border-radius: 4px;">{{ pos.id }}</span></td>
+                <td><strong>{{ pos.title }}</strong></td>
+                <td style="max-width: 300px; overflow: hidden; text-overflow: ellipsis;">{{ pos.description or '-' }}</td>
+                <td>
+                    <span style="background: #dbeafe; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-weight: 600;">
+                        {{ pos.employees|length }}
+                    </span>
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('delete_position', position_id=pos.id) }}" style="display: inline;" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce poste ?');">
+                            <button type="submit" class="btn btn-sm" style="background: #ef4444; color: white; padding: 6px 12px; font-size: 12px;">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
+                        </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="fas fa-inbox"></i>
+    <p>Aucun poste enregistré</p>
+    <a href="/positions/add" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Créer le premier poste
+    </a>
+</div>
+{% endif %}
+{% endblock %}

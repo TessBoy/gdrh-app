@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GRH - Gestion RH{% endblock %}</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text);
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+        }
+        @media (max-width: 480px) {
+            body {
+                padding: 8px;
+            }
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        @media (max-width: 768px) {
+            header {
+                padding: 25px 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            header {
+                padding: 20px 15px;
+            }
+        }
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+        }
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.5em;
+                margin-bottom: 5px;
+            }
+        }
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        @media (max-width: 480px) {
+            header p {
+                font-size: 0.9em;
+            }
+        }
+        nav {
+            background: var(--light);
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            align-items: stretch;
+        }
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 15px;
+            gap: 4px;
+        }
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: 0.3s;
+        }
+        .nav-items {
+            display: flex;
+            flex: 1;
+            flex-wrap: wrap;
+        }
+        nav a {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            text-decoration: none;
+            color: var(--text-light);
+            text-align: center;
+            border-right: 1px solid var(--border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 500;
+            white-space: nowrap;
+            font-size: 0.95em;
+        }
+        nav a:last-child {
+            border-right: none;
+        }
+        nav a:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        nav a.active {
+            background: white;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: flex;
+            }
+            .nav-items {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--light);
+                flex-direction: column;
+                display: none;
+                z-index: 1000;
+                border-top: 1px solid var(--border);
+            }
+            nav.mobile-open .nav-items {
+                display: flex;
+            }
+            nav a {
+                flex: none;
+                min-width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 12px;
+            }
+            nav a:last-child {
+                border-bottom: none;
+            }
+        }
+        @media (max-width: 480px) {
+            nav a {
+                padding: 10px;
+                font-size: 0.85em;
+            }
+            .nav-toggle {
+                padding: 12px;
+            }
+        }
+        main {
+            padding: 40px 30px;
+            flex: 1;
+        }
+        @media (max-width: 768px) {
+            main {
+                padding: 25px 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            main {
+                padding: 15px 12px;
+            }
+        }
+        h2 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: var(--text);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 1.5em;
+                margin-bottom: 15px;
+            }
+        }
+        @media (max-width: 480px) {
+            h2 {
+                font-size: 1.2em;
+                margin-bottom: 10px;
+                gap: 6px;
+            }
+        }
+        .alert {
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 4px solid;
+            animation: slideInDown 0.3s ease-out;
+        }
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .alert-success {
+            background: #ecfdf5;
+            color: #065f46;
+            border-color: #10b981;
+        }
+        .alert-error {
+            background: #fef2f2;
+            color: #7f1d1d;
+            border-color: #ef4444;
+        }
+        .btn {
+            display: inline-block;
+            padding: 11px 22px;
+            margin: 8px 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 14px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (max-width: 480px) {
+            .btn {
+                padding: 9px 16px;
+                font-size: 12px;
+                margin: 6px 3px;
+            }
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(100, 116, 139, 0.2);
+        }
+        .btn-secondary:hover {
+            background: #475569;
+            box-shadow: 0 6px 16px rgba(100, 116, 139, 0.3);
+            transform: translateY(-2px);
+        }
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+        @media (max-width: 768px) {
+            table {
+                font-size: 0.85em;
+            }
+        }
+        @media (max-width: 480px) {
+            table {
+                font-size: 0.75em;
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+        table th {
+            background: var(--light);
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+            font-weight: 700;
+            color: var(--text);
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+        }
+        @media (max-width: 480px) {
+            table th {
+                padding: 10px 8px;
+                font-size: 0.7em;
+            }
+        }
+        table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+        @media (max-width: 480px) {
+            table td {
+                padding: 10px 8px;
+            }
+        }
+        table tr {
+            transition: background 0.2s ease;
+        }
+        table tbody tr:hover {
+            background: var(--light);
+        }
+        form {
+            max-width: 550px;
+            margin: 30px auto;
+            background: var(--light);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        @media (max-width: 768px) {
+            form {
+                max-width: 100%;
+                padding: 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            form {
+                padding: 15px;
+                margin: 15px auto;
+            }
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.95em;
+        }
+        @media (max-width: 480px) {
+            label {
+                font-size: 0.9em;
+            }
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        @media (max-width: 480px) {
+            input, textarea, select {
+                padding: 10px 12px;
+                font-size: 16px;
+            }
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: white;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-actions {
+            text-align: center;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 480px) {
+            .form-actions {
+                gap: 8px;
+                margin-top: 20px;
+            }
+        }
+        footer {
+            background: var(--light);
+            padding: 30px;
+            text-align: center;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+        }
+        @media (max-width: 768px) {
+            footer {
+                padding: 20px;
+                font-size: 12px;
+            }
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 16px;
+            }
+        }
+        @media (max-width: 480px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        @media (max-width: 480px) {
+            .card {
+                padding: 16px;
+            }
+        }
+        .card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+        .card-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        @media (max-width: 480px) {
+            .card-icon {
+                font-size: 2em;
+            }
+        }
+        .card h3 {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        @media (max-width: 480px) {
+            .card h3 {
+                font-size: 1.5em;
+            }
+        }
+        .card p {
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+        @media (max-width: 480px) {
+            .empty-state {
+                padding: 40px 15px;
+            }
+        }
+        .empty-state i {
+            font-size: 3em;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+        @media (max-width: 480px) {
+            .empty-state i {
+                font-size: 2em;
+            }
+        }
+        .empty-state p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 480px) {
+            .empty-state p {
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-building"></i> GRH - Gestion des Ressources Humaines</h1>
+            <p>Système de gestion efficace et moderne</p>
+        </header>
+        <nav id="mainNav">
+            <button class="nav-toggle" onclick="toggleNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-items">
+                <a href="/"><i class="fas fa-home"></i> Accueil</a>
+                <a href="/employees"><i class="fas fa-users"></i> Employés</a>
+                <a href="/positions"><i class="fas fa-briefcase"></i> Postes</a>
+                <a href="/leaves"><i class="fas fa-calendar-days"></i> Congés</a>
+                <a href="/departures"><i class="fas fa-sign-out-alt"></i> Départs</a>
+            </div>
+        </nav>
+        <main>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            <i class="fas fa-check-circle"></i> {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+        <footer>
+            <p><i class="fas fa-copyright"></i> 2025 GRH - Gestion Ressources Humaines | Prototype Python Flask</p>
+        </footer>
+    </div>
+    <script>
+        function toggleNav() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('mobile-open');
+        }
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mainNav').classList.remove('mobile-open');
+            });
+        });
+    </script>
+</body>
+</html>
